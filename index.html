@@ -263,8 +263,8 @@ label.field-label { display: block; font-size: 13px; font-weight: 600; margin-bo
 // Sheet timestamps carry no timezone, so they are parsed in each viewer's local zone.
 // Keep this cutoff a safe day-plus after the previous week's last submission (and well
 // before this week's first) so timezone skew can never drop a legitimate pick.
-const PICKS_OPEN_AT = "2026-12-15T00:00:00Z";
-const SNAPSHOT_TAKEN_AT = "2026-12-15T05:53:00Z";
+const PICKS_OPEN_AT = "2026-12-22T00:00:00Z";
+const SNAPSHOT_TAKEN_AT = "2026-12-22T05:30:00Z";
 
 const TRACKER_TEXT = `
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
@@ -379,38 +379,52 @@ const TRACKER_TEXT = `
 | 13 | Dale | 9 | 14 | 63 | 46 | 17 | 6 | N |  |  |  |  |  |  |  |  |  |
 | 13 | James Keller | 8 | 14 | 45 | 46 | 1 | 7 | N |  |  |  |  |  |  |  |  |  |
 | 13 | Devon Bacskay | 7 | 14 | 40 | 46 | 6 | 8 | N |  |  |  |  |  |  |  |  |  |
+| 14 | Rob | 12 | 15 | 43 | 36 | 7 | 1 | Y |  |  |  |  |  |  |  |  |  |
+| 14 | Roshini Singh | 11 | 15 | 43 | 36 | 7 | 2 | N |  |  |  |  |  |  |  |  |  |
+| 14 | michael owens | 10 | 15 | 43 | 36 | 7 | 3 | N |  |  |  |  |  |  |  |  |  |
+| 14 | Kris Z | 10 | 15 | 44 | 36 | 8 | 4 | N |  |  |  |  |  |  |  |  |  |
+| 14 | James Keller | 10 | 15 | 50 | 36 | 14 | 5 | N |  |  |  |  |  |  |  |  |  |
+| 14 | Devon Bacskay | 8 | 15 | 37 | 36 | 1 | 6 | N |  |  |  |  |  |  |  |  |  |
+| 15 | michael owens | 11 | 16 | 46 | 43 | 3 | 1 | Y |  |  |  |  |  |  |  |  |  |
+| 15 | Rob | 9 | 16 | 43 | 43 | 0 | 2 | N |  |  |  |  |  |  |  |  |  |
+| 15 | Cheyenne k | 8 | 16 | 47 | 43 | 4 | 3 | N |  |  |  |  |  |  |  |  |  |
+| 15 | James Keller | 7 | 16 | 43 | 43 | 0 | 4 | N |  |  |  |  |  |  |  |  |  |
+| 15 | Roshini Singh | 7 | 16 | 35 | 43 | 8 | 5 | N |  |  |  |  |  |  |  |  |  |
+| 15 | Kris Z | 6 | 16 | 45 | 43 | 2 | 6 | N |  |  |  |  |  |  |  |  |  |
+| 15 | Quick | 5 | 16 | 31 | 43 | 12 | 7 | N |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Season Standings |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
 | Season Rank | Name | Total Correct | Total Games Graded | Weeks Won | Avg Tiebreaker Diff |  |  |  |  |  |  |  |  |  |  |  |  |
-| 1 | michael owens | 131 | 195 | 0 | 10.85 |  |  |  |  |  |  |  |  |  |  |  |  |
-| 2 | Kris Z | 124 | 179 | 3 | 9.92 |  |  |  |  |  |  |  |  |  |  |  |  |
-| 3 | Rob | 122 | 192 | 3 | 14 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 1 | michael owens | 142 | 211 | 1 | 10.29 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 2 | Rob | 131 | 208 | 3 | 13 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 3 | Kris Z | 130 | 195 | 3 | 9.31 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 4 | Devon Bacskay | 118 | 208 | 0 | 10.79 |  |  |  |  |  |  |  |  |  |  |  |  |
-| 5 | James Keller | 106 | 164 | 2 | 13 |  |  |  |  |  |  |  |  |  |  |  |  |
-| 6 | Quick | 71 | 119 | 1 | 16.5 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 5 | James Keller | 113 | 180 | 2 | 11.92 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 6 | Quick | 76 | 135 | 1 | 16 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 7 | Boomer | 70 | 121 | 0 | 16.88 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 8 | Dale | 55 | 93 | 1 | 19.17 |  |  |  |  |  |  |  |  |  |  |  |  |
-| 9 | Matt craven | 49 | 75 | 1 | 12.6 |  |  |  |  |  |  |  |  |  |  |  |  |
-| 10 | Cheyenne k | 43 | 75 | 1 | 14.4 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 9 | Cheyenne k | 51 | 91 | 1 | 12.67 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 10 | Matt craven | 49 | 75 | 1 | 12.6 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 11 | michael austin | 41 | 59 | 2 | 6.75 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 12 | Jake Nobriga | 28 | 48 | 1 | 15.33 |  |  |  |  |  |  |  |  |  |  |  |  |
-| 13 | Justin P. | 27 | 47 | 0 | 9.67 |  |  |  |  |  |  |  |  |  |  |  |  |
-| 14 | Roshini Singh | 21 | 29 | 0 | 5 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 12 | Roshini Singh | 28 | 45 | 0 | 6 |  |  |  |  |  |  |  |  |  |  |  |  |
+| 14 | Justin P. | 27 | 47 | 0 | 9.67 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 15 | Taylor | 16 | 28 | 0 | 22 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 16 | Vanessa renteria | 14 | 28 | 0 | 9 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 17 | Jon Bacskay | 8 | 16 | 0 | 1 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 17 | Roshini | 8 | 16 | 0 | 32 |  |  |  |  |  |  |  |  |  |  |  |  |
 | 19 | Zach Bacskay | 7 | 16 | 0 | 7 |  |  |  |  |  |  |  |  |  |  |  |  |
 |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Week 14 Picks |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| Name | MIN@NE | TB@BAL | HOU@WSH | ATL@CLE | DEN@NYJ | CHI@MIA | IND@PHI | NO@CAR | TEN@DET | KC@CIN | LAC@LV | NYG@SEA | LAR@SF | BUF@GB | PIT@JAX | TB Guess |
-| ACTUAL RESULT | Minnesota Vikings | Tampa Bay Buccaneers | Washington Commanders | Cleveland Browns | Denver Broncos | Chicago Bears | Indianapolis Colts | Carolina Panthers | Detroit Lions | Cincinnati Bengals | Los Angeles Chargers | Seattle Seahawks | San Francisco 49ers | Buffalo Bills | Jacksonville Jaguars | 36 |
-| Rob | Minnesota Vikings | Baltimore Ravens | Washington Commanders | Cleveland Browns | Denver Broncos | Chicago Bears | Philadelphia Eagles | Carolina Panthers | Detroit Lions | Cincinnati Bengals | Las Vegas Raiders | Seattle Seahawks | San Francisco 49ers | Buffalo Bills | Jacksonville Jaguars | 43 |
-| Roshini Singh | Minnesota Vikings | Tampa Bay Buccaneers | Houston Texans | Cleveland Browns | Denver Broncos | Chicago Bears | Philadelphia Eagles | Carolina Panthers | Detroit Lions | Kansas City Chiefs | Las Vegas Raiders | Seattle Seahawks | San Francisco 49ers | Buffalo Bills | Jacksonville Jaguars | 43 |
-| michael owens | Minnesota Vikings | Tampa Bay Buccaneers | Houston Texans | Cleveland Browns | Denver Broncos | Chicago Bears | Philadelphia Eagles | Carolina Panthers | Detroit Lions | Kansas City Chiefs | Las Vegas Raiders | Seattle Seahawks | San Francisco 49ers | Green Bay Packers | Jacksonville Jaguars | 43 |
-| Kris Z | Minnesota Vikings | Baltimore Ravens | Houston Texans | Cleveland Browns | Denver Broncos | Chicago Bears | Philadelphia Eagles | Carolina Panthers | Detroit Lions | Cincinnati Bengals | Las Vegas Raiders | New York Giants | San Francisco 49ers | Buffalo Bills | Jacksonville Jaguars | 44 |
-| James Keller | Minnesota Vikings | Baltimore Ravens | Houston Texans | Cleveland Browns | Denver Broncos | Chicago Bears | Philadelphia Eagles | Carolina Panthers | Detroit Lions | Cincinnati Bengals | Las Vegas Raiders | Seattle Seahawks | San Francisco 49ers | Green Bay Packers | Jacksonville Jaguars | 50 |
-| Devon Bacskay | Minnesota Vikings | Baltimore Ravens | Houston Texans | Cleveland Browns | Denver Broncos | Chicago Bears | Philadelphia Eagles | Carolina Panthers | Detroit Lions | Kansas City Chiefs | Las Vegas Raiders | New York Giants | San Francisco 49ers | Green Bay Packers | Jacksonville Jaguars | 37 |
+| Week 15 Picks |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| Name | SF@LAC | SEA@PHI | CHI@BUF | MIA@GB | NO@TB | IND@TEN | ATL@WSH | CIN@CAR | CLE@NYG | BAL@PIT | JAX@HOU | NYJ@ARI | DEN@LV | DAL@LAR | DET@MIN | NE@KC | TB Guess |
+| ACTUAL RESULT | San Francisco 49ers | Seattle Seahawks | Buffalo Bills | Green Bay Packers | New Orleans Saints | Tennessee Titans | Atlanta Falcons | Carolina Panthers | New York Giants | TIE | Jacksonville Jaguars | New York Jets | Denver Broncos | Los Angeles Rams | Detroit Lions | New England Patriots | 43 |
+| michael owens | San Francisco 49ers | Seattle Seahawks | Buffalo Bills | Green Bay Packers | Tampa Bay Buccaneers | Tennessee Titans | Washington Commanders | Carolina Panthers | New York Giants | Pittsburgh Steelers | Jacksonville Jaguars | New York Jets | Denver Broncos | Los Angeles Rams | Minnesota Vikings | Kansas City Chiefs | 46 |
+| Rob | San Francisco 49ers | Seattle Seahawks | Buffalo Bills | Green Bay Packers | Tampa Bay Buccaneers | Tennessee Titans | Washington Commanders | Cincinnati Bengals | Cleveland Browns | Pittsburgh Steelers | Jacksonville Jaguars | New York Jets | Denver Broncos | Dallas Cowboys | Detroit Lions | Kansas City Chiefs | 43 |
+| Cheyenne k | San Francisco 49ers | Seattle Seahawks | Chicago Bears | Green Bay Packers | Tampa Bay Buccaneers | Indianapolis Colts | Washington Commanders | Cincinnati Bengals | New York Giants | Baltimore Ravens | Jacksonville Jaguars | New York Jets | Denver Broncos | Los Angeles Rams | Minnesota Vikings | Kansas City Chiefs | 47 |
+| James Keller | San Francisco 49ers | Seattle Seahawks | Chicago Bears | Green Bay Packers | Tampa Bay Buccaneers | Indianapolis Colts | Washington Commanders | Cincinnati Bengals | Cleveland Browns | Pittsburgh Steelers | Jacksonville Jaguars | New York Jets | Denver Broncos | Los Angeles Rams | Minnesota Vikings | Kansas City Chiefs | 43 |
+| Roshini Singh | San Francisco 49ers | Seattle Seahawks | Chicago Bears | Green Bay Packers | Tampa Bay Buccaneers | Indianapolis Colts | Washington Commanders | Cincinnati Bengals | Cleveland Browns | Baltimore Ravens | Jacksonville Jaguars | Arizona Cardinals | Denver Broncos | Los Angeles Rams | Detroit Lions | Kansas City Chiefs | 35 |
+| Kris Z | San Francisco 49ers | Seattle Seahawks | Chicago Bears | Green Bay Packers | Tampa Bay Buccaneers | Indianapolis Colts | Washington Commanders | Cincinnati Bengals | Cleveland Browns | Pittsburgh Steelers | Jacksonville Jaguars | Arizona Cardinals | Denver Broncos | Los Angeles Rams | Minnesota Vikings | Kansas City Chiefs | 45 |
+| Quick | San Francisco 49ers | Seattle Seahawks | Chicago Bears | Green Bay Packers | Tampa Bay Buccaneers | Indianapolis Colts | Washington Commanders | Cincinnati Bengals | Cleveland Browns | Pittsburgh Steelers | Houston Texans | New York Jets | Denver Broncos | Dallas Cowboys | Minnesota Vikings | Kansas City Chiefs | 31 |
 `;
 
 function esc(s) {
@@ -598,11 +612,11 @@ function renderLeaderboard() {
 // This form's entry IDs stay fixed week to week; only the matchups/options below
 // need to change. Editing the same Google Form's question text/options (rather
 // than recreating questions) keeps these IDs valid.
-const CURRENT_WEEK = 15;
+const CURRENT_WEEK = 16;
 // RULE: the whole page locks at the kickoff of the first SUNDAY game (update every week, in UTC).
-// Sun 12/20/2026 1:00 PM ET (EST, UTC-5) = below. Earlier games (e.g. Thursday night) have their own
+// Sun 12/27/2026 1:00 PM ET (EST, UTC-5) = below. Earlier games (e.g. Thursday night) have their own
 // `kickoffAt` below: a pick submitted AFTER that game's kickoff is still accepted, but counts as WRONG.
-const PICKS_LOCK_AT = "2026-12-20T18:00:00Z";
+const PICKS_LOCK_AT = "2026-12-27T18:00:00Z";
 function isPicksLocked() {
   return Date.now() >= new Date(PICKS_LOCK_AT).getTime();
 }
@@ -611,22 +625,22 @@ const NAME_ENTRY = "entry.1042254620";
 const TIEBREAKER_ENTRY = "entry.863364656";
 const UNUSED_FILLERS = [];
 const GAMES = [
-  { matchup: "San Francisco 49ers @ Los Angeles Chargers", kickoff: "Thu 12/17 8:15 PM ET (Prime Video)", kickoffAt: "2026-12-18T01:15:00Z", away: "San Francisco 49ers", home: "Los Angeles Chargers", entry: "entry.1430673861" },
-  { matchup: "Seattle Seahawks @ Philadelphia Eagles", kickoff: "Sat 12/19 5:00 PM ET (FOX)", kickoffAt: "2026-12-19T22:00:00Z", away: "Seattle Seahawks", home: "Philadelphia Eagles", entry: "entry.2108949720" },
-  { matchup: "Chicago Bears @ Buffalo Bills", kickoff: "Sat 12/19 8:20 PM ET (CBS)", kickoffAt: "2026-12-20T01:20:00Z", away: "Chicago Bears", home: "Buffalo Bills", entry: "entry.441562585" },
-  { matchup: "Miami Dolphins @ Green Bay Packers", kickoff: "Sun 12/20 1:00 PM ET (FOX)", kickoffAt: "2026-12-20T18:00:00Z", away: "Miami Dolphins", home: "Green Bay Packers", entry: "entry.217602783" },
-  { matchup: "New Orleans Saints @ Tampa Bay Buccaneers", kickoff: "Sun 12/20 1:00 PM ET (FOX)", kickoffAt: "2026-12-20T18:00:00Z", away: "New Orleans Saints", home: "Tampa Bay Buccaneers", entry: "entry.1796722167" },
-  { matchup: "Indianapolis Colts @ Tennessee Titans", kickoff: "Sun 12/20 1:00 PM ET (CBS)", kickoffAt: "2026-12-20T18:00:00Z", away: "Indianapolis Colts", home: "Tennessee Titans", entry: "entry.1169487905" },
-  { matchup: "Atlanta Falcons @ Washington Commanders", kickoff: "Sun 12/20 1:00 PM ET (FOX)", kickoffAt: "2026-12-20T18:00:00Z", away: "Atlanta Falcons", home: "Washington Commanders", entry: "entry.145057882" },
-  { matchup: "Cincinnati Bengals @ Carolina Panthers", kickoff: "Sun 12/20 1:00 PM ET (FOX)", kickoffAt: "2026-12-20T18:00:00Z", away: "Cincinnati Bengals", home: "Carolina Panthers", entry: "entry.1832158450" },
-  { matchup: "Cleveland Browns @ New York Giants", kickoff: "Sun 12/20 1:00 PM ET (CBS)", kickoffAt: "2026-12-20T18:00:00Z", away: "Cleveland Browns", home: "New York Giants", entry: "entry.326102835" },
-  { matchup: "Baltimore Ravens @ Pittsburgh Steelers", kickoff: "Sun 12/20 1:00 PM ET (CBS)", kickoffAt: "2026-12-20T18:00:00Z", away: "Baltimore Ravens", home: "Pittsburgh Steelers", entry: "entry.53406833" },
-  { matchup: "Jacksonville Jaguars @ Houston Texans", kickoff: "Sun 12/20 1:00 PM ET (CBS)", kickoffAt: "2026-12-20T18:00:00Z", away: "Jacksonville Jaguars", home: "Houston Texans", entry: "entry.2030992036" },
-  { matchup: "New York Jets @ Arizona Cardinals", kickoff: "Sun 12/20 4:05 PM ET (FOX)", kickoffAt: "2026-12-20T21:05:00Z", away: "New York Jets", home: "Arizona Cardinals", entry: "entry.1153349899" },
-  { matchup: "Denver Broncos @ Las Vegas Raiders", kickoff: "Sun 12/20 4:25 PM ET (CBS)", kickoffAt: "2026-12-20T21:25:00Z", away: "Denver Broncos", home: "Las Vegas Raiders", entry: "entry.819301550" },
-  { matchup: "Dallas Cowboys @ Los Angeles Rams", kickoff: "Sun 12/20 4:25 PM ET (CBS)", kickoffAt: "2026-12-20T21:25:00Z", away: "Dallas Cowboys", home: "Los Angeles Rams", entry: "entry.143664362" },
-  { matchup: "Detroit Lions @ Minnesota Vikings", kickoff: "Sun 12/20 8:20 PM ET (NBC)", kickoffAt: "2026-12-21T01:20:00Z", away: "Detroit Lions", home: "Minnesota Vikings", entry: "entry.2136714502" },
-  { matchup: "New England Patriots @ Kansas City Chiefs", kickoff: "Mon 12/21 8:15 PM ET (ABC)", kickoffAt: "2026-12-22T01:15:00Z", away: "New England Patriots", home: "Kansas City Chiefs", entry: "entry.781702657", tiebreaker: true }
+  { matchup: "Houston Texans @ Philadelphia Eagles", kickoff: "Thu 12/24 8:15 PM ET (Prime Video)", kickoffAt: "2026-12-25T01:15:00Z", away: "Houston Texans", home: "Philadelphia Eagles", entry: "entry.1430673861" },
+  { matchup: "Green Bay Packers @ Chicago Bears", kickoff: "Fri 12/25 1:00 PM ET (Netflix)", kickoffAt: "2026-12-25T18:00:00Z", away: "Green Bay Packers", home: "Chicago Bears", entry: "entry.2108949720" },
+  { matchup: "Buffalo Bills @ Denver Broncos", kickoff: "Fri 12/25 4:30 PM ET (Netflix)", kickoffAt: "2026-12-25T21:30:00Z", away: "Buffalo Bills", home: "Denver Broncos", entry: "entry.441562585" },
+  { matchup: "Los Angeles Rams @ Seattle Seahawks", kickoff: "Fri 12/25 8:15 PM ET (FOX)", kickoffAt: "2026-12-26T01:15:00Z", away: "Los Angeles Rams", home: "Seattle Seahawks", entry: "entry.217602783" },
+  { matchup: "Cincinnati Bengals @ Indianapolis Colts", kickoff: "Sat 12/26 4:30 PM ET", kickoffAt: "2026-12-26T21:30:00Z", away: "Cincinnati Bengals", home: "Indianapolis Colts", entry: "entry.1796722167" },
+  { matchup: "Washington Commanders @ Minnesota Vikings", kickoff: "Sat 12/26 8:00 PM ET", kickoffAt: "2026-12-27T01:00:00Z", away: "Washington Commanders", home: "Minnesota Vikings", entry: "entry.1169487905" },
+  { matchup: "Carolina Panthers @ Pittsburgh Steelers", kickoff: "Sun 12/27 1:00 PM ET", kickoffAt: "2026-12-27T18:00:00Z", away: "Carolina Panthers", home: "Pittsburgh Steelers", entry: "entry.145057882" },
+  { matchup: "Tampa Bay Buccaneers @ Atlanta Falcons", kickoff: "Sun 12/27 1:00 PM ET", kickoffAt: "2026-12-27T18:00:00Z", away: "Tampa Bay Buccaneers", home: "Atlanta Falcons", entry: "entry.1832158450" },
+  { matchup: "Arizona Cardinals @ New Orleans Saints", kickoff: "Sun 12/27 1:00 PM ET", kickoffAt: "2026-12-27T18:00:00Z", away: "Arizona Cardinals", home: "New Orleans Saints", entry: "entry.326102835" },
+  { matchup: "Cleveland Browns @ Baltimore Ravens", kickoff: "Sun 12/27 1:00 PM ET", kickoffAt: "2026-12-27T18:00:00Z", away: "Cleveland Browns", home: "Baltimore Ravens", entry: "entry.53406833" },
+  { matchup: "Los Angeles Chargers @ Miami Dolphins", kickoff: "Sun 12/27 1:00 PM ET", kickoffAt: "2026-12-27T18:00:00Z", away: "Los Angeles Chargers", home: "Miami Dolphins", entry: "entry.2030992036" },
+  { matchup: "New England Patriots @ New York Jets", kickoff: "Sun 12/27 1:00 PM ET", kickoffAt: "2026-12-27T18:00:00Z", away: "New England Patriots", home: "New York Jets", entry: "entry.1153349899" },
+  { matchup: "Tennessee Titans @ Las Vegas Raiders", kickoff: "Sun 12/27 4:05 PM ET", kickoffAt: "2026-12-27T21:05:00Z", away: "Tennessee Titans", home: "Las Vegas Raiders", entry: "entry.819301550" },
+  { matchup: "San Francisco 49ers @ Kansas City Chiefs", kickoff: "Sun 12/27 4:25 PM ET", kickoffAt: "2026-12-27T21:25:00Z", away: "San Francisco 49ers", home: "Kansas City Chiefs", entry: "entry.143664362" },
+  { matchup: "Jacksonville Jaguars @ Dallas Cowboys", kickoff: "Sun 12/27 8:20 PM ET (NBC)", kickoffAt: "2026-12-28T01:20:00Z", away: "Jacksonville Jaguars", home: "Dallas Cowboys", entry: "entry.2136714502" },
+  { matchup: "New York Giants @ Detroit Lions", kickoff: "Mon 12/28 8:15 PM ET", kickoffAt: "2026-12-29T01:15:00Z", away: "New York Giants", home: "Detroit Lions", entry: "entry.781702657", tiebreaker: true }
 ];
 
 // ---------- Live "Week N Picks" — reads straight from the Form's response sheet ----------
