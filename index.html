@@ -720,6 +720,12 @@ function sheetTsToUtcMs(raw) {
   if (!m) return null;
   return Date.UTC(+m[3], +m[1] - 1, +m[2], +m[4] - SHEET_UTC_OFFSET_HOURS, +m[5], +(m[6] || 0));
 }
+function setLatestByTimestamp(map, name, r) {
+  const prev = map.get(name);
+  if (!prev) { map.set(name, r); return; }
+  const tn = sheetTsToUtcMs(r[0]), tp = sheetTsToUtcMs(prev[0]);
+  if (tn === null || tp === null || tn >= tp) map.set(name, r);
+}
 function isLatePick(row, game) {
   if (!game.kickoffAt) return false;
   const t = sheetTsToUtcMs(row[0]);
@@ -746,7 +752,7 @@ function renderLivePicksTable(rows) {
   const byName = new Map();
   dataRows.forEach(r => {
     const name = (r[1] || '').trim();
-    if (name) byName.set(name, r);
+    if (name) setLatestByTimestamp(byName, name, r);
   });
 
   const finalRows = Array.from(byName.values()).filter(isThisWeeksRow);
@@ -810,7 +816,7 @@ async function loadLivePicks() {
     // week (see the timestamp-helpers note above) should never inflate this count.
     const dataRows = rows.slice(1) || [];
     const byName = new Map();
-    dataRows.forEach(r => { const name = (r[1] || '').trim(); if (name) byName.set(name, r); });
+    dataRows.forEach(r => { const name = (r[1] || '').trim(); if (name) setLatestByTimestamp(byName, name, r); });
     const count = Array.from(byName.values()).filter(isThisWeeksRow).length;
     tagEl.textContent = count === 0 ? 'No one has picked yet' : (count + (count === 1 ? ' person has picked' : ' people have picked'));
   } catch (err) {
@@ -886,7 +892,7 @@ async function loadLiveGrades() {
     const { byGame, tbCol } = buildGameColumnMap(header);
     const dataRows = rows.slice(1);
     const byName = new Map();
-    dataRows.forEach(r => { const name = (r[1] || '').trim(); if (name) byName.set(name, r); });
+    dataRows.forEach(r => { const name = (r[1] || '').trim(); if (name) setLatestByTimestamp(byName, name, r); });
 
     // Only people who've actually picked THIS week belong in the live standings — a
     // stale leftover row from a previous week (see the timestamp-helpers note above)
